@@ -1,0 +1,151 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * JP Services design system.
+ * Palette (from the logo): dark forest green #102B19, primary green #527C30,
+ * light green accent #A6CF65, charcoal #171717, off-white #F7F7F2, white.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-brand: var(--brand);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: "Sora", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.875rem;
+  /* JP Services palette, sampled from the logo */
+  --background: #f7f7f2; /* off-white */
+  --foreground: #171717; /* charcoal */
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #102b19; /* dark forest green */
+  --primary-foreground: #f7f7f2;
+  --secondary: #eceee3;
+  --secondary-foreground: #102b19;
+  --muted: #eceee3;
+  --muted-foreground: #4a5348;
+  --accent: #a6cf65; /* light green — buttons, highlights, accents on dark */
+  --accent-foreground: #102b19;
+  --brand: #4a722b; /* readable green for text/icons on light backgrounds (AA on off-white) */
+  --destructive: #c0392b;
+  --destructive-foreground: #f7f7f2;
+  --border: #dde2d3;
+  --input: #cfd6c3;
+  --ring: #7fae3f;
+  --chart-1: #102b19;
+  --chart-2: #a6cf65;
+  --chart-3: #527c30;
+  --chart-4: #4a722b;
+  --chart-5: #2c5a28;
+  --sidebar: #f7f7f2;
+  --sidebar-foreground: #171717;
+  --sidebar-primary: #102b19;
+  --sidebar-primary-foreground: #f7f7f2;
+  --sidebar-accent: #eceee3;
+  --sidebar-accent-foreground: #102b19;
+  --sidebar-border: #dde2d3;
+  --sidebar-ring: #7fae3f;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility btn-accent {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 700;
+  border-radius: var(--radius-lg);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+  &:hover {
+    background-color: color-mix(in oklab, var(--accent) 88%, white);
+    transform: translateY(-1px);
+  }
+}
+
+/*
+ * Accent text contrast: the light-green accent is used for text/icons on dark
+ * (forest green) surfaces. On light surfaces the same "text-accent" utility
+ * resolves to the darker brand green so it stays readable (WCAG AA).
+ * Later rules win at equal specificity: cards placed inside dark sections
+ * (e.g. the hero form) switch back to the readable brand green.
+ */
+.text-accent {
+  color: var(--brand);
+}
+.bg-primary .text-accent,
+.bg-primary.text-accent {
+  color: var(--accent);
+}
+.bg-card .text-accent {
+  color: var(--brand);
+}
